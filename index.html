@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex"><title>Anket analiz masası</title>
+<meta name="claude:search" content="Excel'deki anket verisini yükleyip hatalarını denetleyen, ölçek puanlarını ve istatistik testlerini hesaplayan Türkçe çalışma aracı. Kullanıcı düzeltmeleri onaylar, grupları ve sonuçları seçer, tabloları Word dosyası olarak indirir. Mavi başlıklı, altı adımlı bir sihirbaz; jamovi ve SPSS benzeri istatistik uygulaması.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--mut:light-dark(#4c5d73,#a5b5c8);--band:light-dark(#4fb3e8,#17598a);--bi:light-dark(#10223a,#fff);--soft:light-dark(#eaf5fc,#13263c);--line:light-dark(#c9d8e4,#2b4058);--hot:light-dark(#b84a00,#ff9a52);--hotb:light-dark(#ffead9,#3d2514);--btn:light-dark(#10223a,#4fb3e8);--bt:light-dark(#fff,#0b1726)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}h1{font-size:clamp(28px,4.5vw,40px)}h2{font-size:27px;margin-bottom:8px}h3{font-size:19px;margin:26px 0 8px}p{margin:0 0 12px;max-width:68ch}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}.scroll{overflow-x:auto}.mut{color:var(--mut)}small,.s{font-size:14px}
+button,select,input{font:inherit;color:inherit}button{min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}button.go{background:var(--btn);color:var(--bt);border-color:var(--btn);font-weight:600}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}select,input:not([type=checkbox],[type=radio],[type=file]){min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%}input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--hot);flex:none;margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th{text-align:left;font-weight:600;background:var(--soft)}td,th{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.note{background:var(--soft);padding:14px 16px;border-radius:8px;margin:14px 0}.warn{background:var(--hotb)}label.c{display:flex;gap:10px;padding:7px 0;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{background:var(--band);color:var(--bi);padding:26px 0 0}header p{margin:6px 0 18px}nav{display:flex;gap:4px;overflow-x:auto}nav button{flex:none;border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--bi);font-weight:500}nav button[aria-current]{background:var(--bg);color:var(--ink);font-weight:600}main{padding:28px 0 110px}
+.drop{border:2px dashed var(--band);background:var(--soft);border-radius:12px;padding:clamp(28px,7vw,76px) 20px;text-align:center;display:block;cursor:pointer}.drop b{font:600 24px Outfit,sans-serif;display:block;margin-bottom:6px}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within,.drop.on{outline:3px solid var(--hot)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 32px}.foot{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0}.foot .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.vt input,.vt select{min-width:92px}.vt td:nth-child(2) input{min-width:170px}.vt td:nth-child(5) input{min-width:210px}.is td:nth-child(4){min-width:220px}.hot{color:var(--hot);font-weight:600}.res{margin:0 0 34px}.res td:first-child{font-weight:500}.figs{display:flex;flex-wrap:wrap;gap:6px 40px;margin:14px 0}.figs b{display:block;font:600 34px/1 Outfit,sans-serif}textarea{width:100%;height:170px;font:13px/1.45 monospace;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px}</style>
+<header><div class="w"><h1>Anket analiz masası</h1><p id="sub">Excel'i yükleyin, hataları onaylayın, tabloları Word olarak alın.</p><nav id="nav" aria-label="Adımlar"></nav></div></header>
+<main><div class="w" id="app" aria-live="polite">Yükleniyor…</div></main>
+<div class="foot"><div class="w"><button id="prev">Geri</button><span id="msg" class="s mut" role="status"></span><button id="next" class="go">Devam</button></div></div>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="src/stats.js"></script>
+<script src="src/app.js"></script>
+</body></html>
