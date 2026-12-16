@@ -1,0 +1,9 @@
+# Kişi verisi asla yüklenmesin
+*.xlsx
+*.xls
+*.csv
+*.docx
+*.sav
+*.omv
+*.pdf
+node_modules/
